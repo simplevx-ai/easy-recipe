@@ -1,0 +1,17 @@
+{
+  "id": "./?app=easy-recipe",
+  "name": "쉬운 레시피",
+  "short_name": "쉬운 레시피",
+  "description": "음식 이름만 적으면 재료와 만드는 법, 따라 하기까지",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ea580c",
+  "theme_color": "#ea580c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ea580c">
+  <title>쉬운 레시피</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="updater.js"></script>
+</head>
+<body>
+  <header class="top"><img src="icons/icon-192.png" alt=""><div><div class="title">쉬운 레시피</div><div class="sub">음식 이름만 적으면 만드는 법을 알려 드려요</div></div></header>
+  <main id="view"></main>
+  <section id="detail" hidden></section>
+  <section id="cook" hidden></section>
+  <nav class="tabbar">
+    <button data-tab="find"><span>🔍</span>찾기</button>
+    <button data-tab="shop"><span>🛒</span>장보기</button>
+    <button data-tab="fav"><span>⭐</span>저장</button>
+    <button data-tab="info"><span>ℹ️</span>정보</button>
+  </nav>
+  <div id="toast"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
