@@ -1,5 +1,5 @@
 // 쉬운 레시피 — 음식 이름(또는 냉장고 재료)만 적으면 재료·만드는 법·따라 하기. 자료: 식품안전나라 레시피 DB
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.2';
 const KEY = 'easy-recipe-state';
 const R = window.RECIPES || [];
 const META = window.RECIPE_META || { count: R.length };
@@ -55,7 +55,8 @@ function renderFind() {
   const q = query.trim();
   if (q) list = mode === 'name' ? searchName(q) : searchParts(q);
   else list = R;
-  if (cat !== '전체') list = list.filter((r) => r.c === cat);
+  // 다른 분류를 고른 채로 찾으면 있는 레시피도 '없어요'로 나오던 문제 → 그 분류에 없으면 전체에서 보여 주기
+  if (cat !== '전체') { const inCat = list.filter((r) => r.c === cat); if (q && !inCat.length && list.length) cat = '전체'; else list = inCat; }
   const examples = shuffle(R).slice(0, 6).map((r) => `<button class="chip big" data-ex="${esc(r.n)}">${esc(r.n)}</button>`).join('');
   if (q && !list.length) {
     const sim = mode === 'name' ? similar(q) : [];
@@ -81,7 +82,7 @@ function renderFind() {
   $('#f').onsubmit = (e) => { e.preventDefault(); query = $('#q').value; renderFind(); };
   v.querySelectorAll('[data-mode]').forEach((b) => (b.onclick = () => { mode = b.dataset.mode; query = ''; renderFind(); $('#q').focus(); }));
   v.querySelectorAll('[data-cat]').forEach((b) => (b.onclick = () => { cat = b.dataset.cat; renderFind(); }));
-  v.querySelectorAll('[data-ex]').forEach((b) => (b.onclick = () => { mode = 'name'; query = b.dataset.ex; renderFind(); }));
+  v.querySelectorAll('[data-ex]').forEach((b) => (b.onclick = () => { mode = 'name'; cat = '전체'; query = b.dataset.ex; renderFind(); }));
   bindCards(v);
 }
 function bindCards(el) { el.querySelectorAll('.rcard').forEach((b) => (b.onclick = () => { location.hash = '#r/' + b.dataset.id; })); }

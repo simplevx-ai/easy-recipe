@@ -1,5 +1,5 @@
 // 앱 화면·레시피 자료를 폰에 저장해 인터넷 없이도 열리게 한다. (요리 사진은 식품안전나라 서버에서 그때그때 받음)
-const CACHE = 'easy-recipe-v1.0.1';
+const CACHE = 'easy-recipe-v1.0.2';
 const FILES = ['./', 'index.html', 'updater.js', 'style.css', 'data.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
