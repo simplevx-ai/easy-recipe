@@ -1,5 +1,5 @@
 // 쉬운 레시피 — 음식 이름(또는 냉장고 재료)만 적으면 재료·만드는 법·따라 하기. 자료: 식품안전나라 레시피 DB
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '1.0.3';
 const KEY = 'easy-recipe-state';
 const R = window.RECIPES || [];
 const META = window.RECIPE_META || { count: R.length };
