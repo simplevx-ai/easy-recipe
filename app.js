@@ -1,5 +1,5 @@
 // 쉬운 레시피 — 음식 이름(또는 냉장고 재료)만 적으면 재료·만드는 법·따라 하기. 자료: 식품안전나라 레시피 DB
-const APP_VERSION = '1.0.3';
+const APP_VERSION = '1.0.4';
 const KEY = 'easy-recipe-state';
 const R = window.RECIPES || [];
 const META = window.RECIPE_META || { count: R.length };
@@ -225,5 +225,10 @@ function route() {
 }
 document.querySelectorAll('.tabbar button').forEach((b) => (b.onclick = () => { tab = b.dataset.tab; if (location.hash) history.replaceState(null, '', location.pathname); route(); render(); window.scrollTo(0, 0); }));
 window.addEventListener('hashchange', route);
+// 사진 서버가 느리거나 끊겨 사진이 안 오면 깨진 그림 대신: 목록은 🍲, 나머지는 사진 칸을 뺌
+document.addEventListener('error', (e) => {
+  const im = e.target; if (im.tagName !== 'IMG' || !im.closest('#view, #detail, #cook')) return;
+  if (im.closest('.rcard')) { const d = document.createElement('div'); d.className = 'noimg'; d.textContent = '🍲'; im.replaceWith(d); } else im.remove();
+}, true);
 render(); route();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
